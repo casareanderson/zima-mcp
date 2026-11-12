@@ -131,3 +131,7 @@ scripts/
 MIT, see [LICENSE](LICENSE). Built on the [Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk) (MIT).
 
 If zima-mcp is useful to you, [buy me a coffee](https://buymeacoffee.com/iamc_tech). More field notes at [dev.to/iam-tech](https://dev.to/iam-tech).
+
+---
+
+More homelab field notes: https://iamtech.cn1-lab.uk
