@@ -4,7 +4,9 @@
 # Steps 2-4 of the guide are proven here; ZimaOS specifics and client config files are not (see SETUP.md).
 set -euo pipefail
 say() { printf '\n== %s\n' "$*"; }
-fail() { echo "SETUP-CHECK FAILED: $*" >&2; exit 1; }
+fail() { echo "SETUP-CHECK FAILED: $*" >&2; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::SETUP-CHECK FAILED: $*"; exit 1; }
+# Any other failing command: name the line, so the cause shows in the run's annotations without reading the log.
+trap 'rc=$?; echo "SETUP-CHECK FAILED at line $LINENO (exit $rc): $BASH_COMMAND" >&2; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::SETUP-CHECK FAILED at line $LINENO (exit $rc): $BASH_COMMAND"' ERR
 
 say "stand-in box: sshd + a key that logs in without a password (guide step 2)"
 if ! command -v sshd >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq openssh-server; fi
