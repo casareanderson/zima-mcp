@@ -133,7 +133,7 @@ ssh-keygen -lf ~/.ssh/zima_known_hosts          # prints the fingerprint you jus
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-The two `SHA256:...` lines must match exactly. If they don't, delete the file and find out why before going on. Then set `ZIMA_SSH_KNOWN_HOSTS=~/.ssh/zima_known_hosts`. zima-mcp now runs `ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=<that file>`, so a changed key is a hard failure, not a prompt.
+The two `SHA256:...` lines must match exactly. If they don't, delete the file and find out why before going on. Then set `ZIMA_SSH_KNOWN_HOSTS=~/.ssh/zima_known_hosts`. zima-mcp now runs `ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=<that file> -o GlobalKnownHostsFile=/dev/null`, so a changed key is a hard failure, not a prompt.
 
 If the box is reinstalled and its key changes on purpose, repeat this procedure. Don't "fix" `Host key verification failed` with `ssh-keygen -R` and reconnecting: that trusts whatever answers.
 
@@ -157,7 +157,7 @@ restrict,from="<client-ip>",command="/home/you/zima-mcp-dispatch.sh --restart-al
 ```
 
 - `restrict` turns off port, agent and X11 forwarding and the PTY for this key.
-- `from="<client-ip>"` only accepts the key from your client's address (comma-separated list or patterns like `192.168.1.*`). Drop it if your client has no stable address.
+- `from="<client-ip>"` only accepts the key from your client's address (comma-separated list or patterns like `192.0.2.*`). Drop it if your client has no stable address.
 - `command=` makes sshd run the dispatcher whatever the client asks for.
 - `--restart-allow a,b` is the box-side restart allowlist. Without it, the dispatcher refuses every restart, even if `ZIMA_RESTART_ALLOWLIST` on the client allows it. Keep the two lists the same.
 - `--logs-allow a,b` (optional) is the box-side logs allowlist. Without it, any container's logs can be read.

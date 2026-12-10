@@ -8,7 +8,8 @@ dispatcher, logs allowlist).
 
 ### Added
 - `ZIMA_SSH_KNOWN_HOSTS`: pin the box's host key. When set, ssh runs with
-  `StrictHostKeyChecking=yes` and `UserKnownHostsFile=<path>`. When unset, behaviour is unchanged
+  `StrictHostKeyChecking=yes`, `UserKnownHostsFile=<path>` and
+  `GlobalKnownHostsFile=/dev/null`, so only the pinned file is trusted. When unset, behaviour is unchanged
   (`accept-new`) and a one-time warning recommending pinning is printed on stderr. docs/SETUP.md
   step 7a has an `ssh-keyscan` plus fingerprint-check procedure.
 - `scripts/zima-mcp-dispatch.sh`: a POSIX `sh` forced command for `authorized_keys`

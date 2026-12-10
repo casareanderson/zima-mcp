@@ -86,6 +86,7 @@ def test_known_hosts_pins_the_host_key(cfg, tmp_path):
     argv = cfg.ssh_argv("uptime")
     assert "StrictHostKeyChecking=yes" in argv and f"UserKnownHostsFile={kh}" in argv
     assert "StrictHostKeyChecking=accept-new" not in argv
+    assert "GlobalKnownHostsFile=/dev/null" in argv  # only the pinned file is trusted
     assert argv[argv.index("StrictHostKeyChecking=yes") - 1] == "-o"
 
 

@@ -87,8 +87,11 @@ class Config:
     def ssh_argv(self, remote_cmd: str) -> list[str]:
         argv = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8"]
         if self.known_hosts:
+            # GlobalKnownHostsFile=/dev/null: only the pinned file counts, not a key someone put in
+            # /etc/ssh/ssh_known_hosts.
             argv += ["-o", "StrictHostKeyChecking=yes",
-                     "-o", f"UserKnownHostsFile={os.path.expanduser(self.known_hosts)}"]
+                     "-o", f"UserKnownHostsFile={os.path.expanduser(self.known_hosts)}",
+                     "-o", "GlobalKnownHostsFile=/dev/null"]
         else:
             _warn_unpinned()
             argv += ["-o", "StrictHostKeyChecking=accept-new"]
