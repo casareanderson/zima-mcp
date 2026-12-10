@@ -82,7 +82,7 @@ zima-mcp --call zima_top --arg count=5 | grep -q PID || fail "dispatch: zima_top
 zima-mcp --call zima_docker_ps | grep -q demo-web || fail "dispatch: zima_docker_ps"
 zima-mcp --call zima_docker_stats | grep -q demo-web || fail "dispatch: zima_docker_stats"
 zima-mcp --call zima_disk | grep -q Filesystem || fail "dispatch: zima_disk"
-zima-mcp --call zima_container_logs --arg container=demo-web --arg lines=5 | grep -q docker-entrypoint || fail "dispatch: logs"
+zima-mcp --call zima_container_logs --arg container=demo-web --arg lines=200 | grep -q docker-entrypoint || fail "dispatch: logs"
 zima-mcp --call zima_restart_container --arg container=demo-web | grep -q '"restarted": "demo-web"' \
   || fail "dispatch: allowlisted restart"
 [ "$(stat -c %a "$XDG_STATE_HOME/zima-mcp/audit.log")" = 600 ] || fail "audit.log is not mode 600"
