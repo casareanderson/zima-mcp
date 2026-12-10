@@ -36,6 +36,13 @@ dispatcher, logs allowlist).
   `docker restart demo-web; id`, a non-allowlisted restart, `id` and an interactive login checked to be
   refused (exit 126, `id` never runs). The workflow also runs when the dispatcher changes.
 
+### Security
+- `requirements-lock.txt`: a hash-pinned lockfile of the runtime and test dependencies for Python
+  3.10 to 3.13 (`uv pip compile --universal --generate-hashes`, nothing newer than 2026-11-26). The test
+  workflow installs from it with `pip install --require-hashes`, then the package with `--no-deps`, then
+  runs `pip check`. `pip install zima-mcp` / pipx for users is unchanged (`mcp>=1.7,<2`).
+  `tests/test_lockfile.py` fails if a dependency in `pyproject.toml` is missing from the lock or unhashed.
+
 ### Changed
 - When `ZIMA_SSH_KEY` is set, ssh also gets `-o IdentitiesOnly=yes`, so the agent's key is the only
   one offered.
