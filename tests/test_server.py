@@ -7,8 +7,9 @@ from zima_mcp import server as S
 
 
 @pytest.fixture
-def cfg():
-    return S.Config(host="192.0.2.10", user="zima", restart_allowlist={"immich-server"})
+def cfg(tmp_path):
+    return S.Config(host="192.0.2.10", user="zima", restart_allowlist={"immich-server"},
+                    state_dir=tmp_path / "state")
 
 
 @pytest.fixture

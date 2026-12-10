@@ -24,7 +24,10 @@
         {"name": "ZIMA_SSH_PORT", "description": "SSH port", "isRequired": false, "format": "number", "default": "22"},
         {"name": "ZIMA_SSH_KEY", "description": "Path to the SSH private key (default: your SSH agent/config)", "isRequired": false, "format": "filepath"},
         {"name": "ZIMA_SSH_TIMEOUT", "description": "Seconds before an SSH command gives up", "isRequired": false, "format": "number", "default": "20"},
-        {"name": "ZIMA_RESTART_ALLOWLIST", "description": "Comma-separated containers the agent may restart; empty = restarts refused", "isRequired": false, "format": "string"}
+        {"name": "ZIMA_RESTART_ALLOWLIST", "description": "Comma-separated containers the agent may restart; empty = restarts refused", "isRequired": false, "format": "string"},
+        {"name": "ZIMA_RESTART_MIN_INTERVAL_S", "description": "Minimum seconds between restarts of the same container; 0 = no limit", "isRequired": false, "format": "number", "default": "600"},
+        {"name": "ZIMA_SSH_KNOWN_HOSTS", "description": "known_hosts file pinning the box's host key (StrictHostKeyChecking=yes); unset = trust on first use", "isRequired": false, "format": "filepath"},
+        {"name": "ZIMA_LOGS_ALLOWLIST", "description": "Comma-separated containers whose logs may be read; unset = any container", "isRequired": false, "format": "string"}
       ]
     }
   ]
