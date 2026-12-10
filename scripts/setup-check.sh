@@ -44,7 +44,7 @@ zima-mcp --call zima_restart_container --arg container=reverse-proxy | grep -q "
 zima-mcp --call zima_container_logs --arg 'container=--help' | grep -q "must be a Docker container name" || fail "name check"
 
 say "a real MCP client over stdio"
-python3 -m pipx runpip zima-mcp install -q anyio >/dev/null
+# anyio comes with mcp, so the venv already has everything the client below needs.
 "$(python3 -m pipx environment --value PIPX_LOCAL_VENVS)/zima-mcp/bin/python" - <<'PY'
 import asyncio, os
 from mcp import ClientSession, StdioServerParameters
