@@ -36,6 +36,12 @@ dispatcher, logs allowlist).
   `docker restart demo-web; id`, a non-allowlisted restart, `id` and an interactive login checked to be
   refused (exit 126, `id` never runs). The workflow also runs when the dispatcher changes.
 
+### Security
+- The release workflow now downloads `mcp-publisher` v1.8.1 to a file, checks it against a pinned
+  SHA-256 (from the release's `registry_1.8.1_checksums.txt`, matching GitHub's asset digest) and only
+  then unpacks it. It used to pipe the download straight into `tar`. `curl -f` makes HTTP errors fail
+  the job. `tests/test_release_workflow.py` guards this.
+
 ### Changed
 - When `ZIMA_SSH_KEY` is set, ssh also gets `-o IdentitiesOnly=yes`, so the agent's key is the only
   one offered.
