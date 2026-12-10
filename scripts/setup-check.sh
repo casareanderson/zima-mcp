@@ -103,6 +103,7 @@ refused "restart + ; id"      'docker restart demo-web; id'
 refused "restart non-allowed" 'docker restart other-container'
 refused "plain id"            'id'
 refused "logs + && id"        'docker logs --tail 5 demo-web && id 2>&1'
+# shellcheck disable=SC2016  # the $(id) must reach the box unexpanded
 refused "ps + \$(id)"         'docker ps --format "$(id)"'
 refused "interactive login"
 docker ps --format '{{.Names}}' | grep -qx demo-web || fail "demo-web is not running after the checks"
