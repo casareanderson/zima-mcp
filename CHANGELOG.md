@@ -36,6 +36,12 @@ dispatcher, logs allowlist).
   `docker restart demo-web; id`, a non-allowlisted restart, `id` and an interactive login checked to be
   refused (exit 126, `id` never runs). The workflow also runs when the dispatcher changes.
 
+### Security
+- GitHub Actions in all three workflows are pinned to full commit SHAs (tag in a trailing comment):
+  checkout v7.0.1, setup-python v7.1.0, upload-artifact v7.0.2, download-artifact v8.0.2,
+  gh-action-pypi-publish v1.14.3. All run on Node 24, which clears the Node 20 deprecation warning.
+  `tests/test_workflows.py` fails if an unpinned `uses:` comes back.
+
 ### Changed
 - When `ZIMA_SSH_KEY` is set, ssh also gets `-o IdentitiesOnly=yes`, so the agent's key is the only
   one offered.
