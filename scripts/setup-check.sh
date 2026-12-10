@@ -21,7 +21,8 @@ docker run -d --name demo-web nginx:alpine >/dev/null
 
 say "install (guide step 3) - from this checkout so CI tests the commit, not main"
 python3 -m pip install -q pipx && python3 -m pipx ensurepath >/dev/null
-python3 -m pipx install --force . >/dev/null
+python3 -m pipx install --force . >/tmp/pipx-install.log 2>&1 \
+  || fail "pipx install: $(tail -c 800 /tmp/pipx-install.log | tr '\n' ' ')"
 export PATH="$HOME/.local/bin:$PATH"
 n=$(zima-mcp --list-tools | wc -l); [ "$n" -eq 7 ] || fail "expected 7 tools, got $n"
 
