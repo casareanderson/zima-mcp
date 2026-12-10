@@ -8,6 +8,7 @@ on:
     paths:
       - "docs/SETUP.md"
       - "scripts/setup-check.sh"
+      - "scripts/zima-mcp-dispatch.sh"
       - "zima_mcp/**"
       - "pyproject.toml"
       - ".github/workflows/setup-check.yml"

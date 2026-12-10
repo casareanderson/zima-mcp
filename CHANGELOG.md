@@ -30,6 +30,11 @@ dispatcher, logs allowlist).
   write/exec/run/start/stop/kill/reboot must be `destructiveHint`), audit log contents and modes,
   rate limit, logs allowlist, pinned argv, and the dispatcher against allowed shapes and injection
   attempts with fake commands on `PATH`.
+- setup-check (CI) now also runs the dispatcher against a real `sshd`: a dedicated key locked to
+  `zima-mcp-dispatch.sh` with `restrict,from=...,command=... --restart-allow demo-web`, a pinned host key
+  (`ZIMA_SSH_KNOWN_HOSTS`), every tool called through it, and raw requests such as
+  `docker restart demo-web; id`, a non-allowlisted restart, `id` and an interactive login checked to be
+  refused (exit 126, `id` never runs). The workflow also runs when the dispatcher changes.
 
 ### Changed
 - When `ZIMA_SSH_KEY` is set, ssh also gets `-o IdentitiesOnly=yes`, so the agent's key is the only
